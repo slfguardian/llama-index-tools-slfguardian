@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.26,<1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-tools-slfguardian"
+version = "0.1.0"
+description = "SLF Guardian MCP tools for LlamaIndex agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "SLF Guardian", email = "team@slfguardian.com" }]
+keywords = ["llama-index", "llamaindex", "security", "agent-tools", "slf-guardian", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "httpx>=0.27,<1",
+  "llama-index-core>=0.14,<0.15",
+]
+
+[project.optional-dependencies]
+test = [
+  "build>=1,<2",
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.23,<1",
+  "twine>=6,<8",
+]
+
+[project.urls]
+Homepage = "https://slfguardian.com/api"
+Repository = "https://github.com/slfguardian/llama-index-tools-slfguardian"
+Issues = "https://github.com/slfguardian/llama-index-tools-slfguardian/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llama_index/tools/slfguardian"]
+
+[tool.hatch.build.targets.sdist]
+include = ["llama_index/", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index.tools.slfguardian"
+
+[tool.llamahub.class_authors]
+SlfGuardianToolSpec = "slfguardian"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live: calls the production SLF Guardian API"]
